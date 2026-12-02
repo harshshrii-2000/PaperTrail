@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PaperTrail — Every document leaves a trail</title>
+<meta name="description" content="PaperTrail is a digital document management system for the paperless world: immutable versions, SHA-256 integrity, and an audit trail that never lies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='5' width='17' height='21' rx='2' fill='%23B0511F' transform='rotate(-7 15 15)'/%3E%3Crect x='9' y='6' width='17' height='21' rx='2' fill='%23F5F0E6' stroke='%231D1712' stroke-width='1.6'/%3E%3C/svg%3E">
+</head>
+<body>
+<div id="fatal" hidden>
+  <div class="fatal-card">
+    <h1>Something didn't load right.</h1>
+    <p>The app hit an unexpected error. Your data is safe.</p>
+    <button class="btn btn-primary" onclick="location.reload()">Reload PaperTrail</button>
+    <a class="btn btn-ghost" href="#/">Back to overview</a>
+  </div>
+</div>
+
+<!-- ============ ZONE A · PRODUCT OVERVIEW ============ -->
+<div id="landing">
+  <header class="nav">
+    <a class="brand" href="#/">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="7" y="5" width="17" height="21" rx="2" fill="#B0511F" transform="rotate(-7 15 15)"/><rect x="9" y="6" width="17" height="21" rx="2" fill="#F5F0E6" stroke="#1D1712" stroke-width="1.6"/><line x1="13" y1="12" x2="21" y2="12" stroke="#1D1712" stroke-width="1.4"/><line x1="13" y1="16" x2="21" y2="16" stroke="#1D1712" stroke-width="1.4" opacity=".55"/><line x1="13" y1="20" x2="18" y2="20" stroke="#1D1712" stroke-width="1.4" opacity=".3"/></svg>
+      <span>PaperTrail</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#journey">The journey</a>
+      <a href="#roles">Roles</a>
+      <a href="#activity">In action</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="#/demo">Explore demo</a>
+      <a class="btn btn-primary btn-sm" href="#/signin">Sign in</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="kicker">Paperless world · Document management</p>
+      <h1>Every document<br>leaves a <em>trail.</em></h1>
+      <p class="lede">PaperTrail turns chaotic paper piles into a living digital archive — immutable versions, cryptographic integrity, and an audit trail that never lies.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="#/signin">Sign in with email</a>
+        <a class="btn btn-ghost btn-lg" href="#/demo">Explore the demo</a>
+      </div>
+      <p class="hero-note mono">Passwordless · Your first sign-in creates your account</p>
+    </section>
+
+    <section id="journey" class="section">
+      <p class="kicker">The trail, up close</p>
+      <h2>Follow a document's <em>journey.</em></h2>
+      <div class="stages">
+        <article class="stage" data-accent="rust">
+          <span class="stage-no mono">01</span>
+          <h3>Drop it in.</h3>
+          <p>Files are validated by type and size, then stored safely. Nothing is recorded until the file itself is secure.</p>
+        </article>
+        <article class="stage" data-accent="forest">
+          <span class="stage-no mono">02</span>
+          <h3>Sealed with SHA-256.</h3>
+          <p>Every file gets a cryptographic fingerprint. Upload the same file twice and PaperTrail politely refuses the duplicate.</p>
+        </article>
+        <article class="stage" data-accent="brass">
+          <span class="stage-no mono">03</span>
+          <h3>History you can't rewrite.</h3>
+          <p>Each change becomes a new immutable version. Version 1 is still there, exactly as it was, whenever anyone asks.</p>
+        </article>
+        <article class="stage" data-accent="ink">
+          <span class="stage-no mono">04</span>
+          <h3>Witnessed by the log.</h3>
+          <p>Every view, download and edit is written to an append-only trail — who, what, when, from which IP. The log cannot be edited. Ever.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="roles" class="section">
+      <p class="kicker">Three roles, one truth</p>
+      <h2>Built for <em>everyone</em> in the room.</h2>
+      <div class="cards">
+        <article class="card" data-accent="rust">
+          <p class="mono card-tag">Administrator</p>
+          <h3>Own the system.</h3>
+          <ul><li>People &amp; user accounts</li><li>Role permission matrix</li><li>Document categories</li><li>System health &amp; settings</li></ul>
+        </article>
+        <article class="card" data-accent="forest">
+          <p class="mono card-tag">Employee</p>
+          <h3>Do the work.</h3>
+          <ul><li>Create documents</li><li>Upload &amp; version files</li><li>Search &amp; download</li><li>Organise with metadata</li></ul>
+        </article>
+        <article class="card" data-accent="brass">
+          <p class="mono card-tag">Auditor</p>
+          <h3>Trust, verified.</h3>
+          <ul><li>Full version timelines</li><li>Access logs with IP</li><li>Compliance dashboards</li><li>One-click CSV export</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="activity" class="section">
+      <p class="kicker">In action</p>
+      <h2>The trail, <em>live.</em></h2>
+      <p class="lede narrow">A peek at what the audit trail records — every event below was written the moment it happened.</p>
+      <div class="activity-feed" id="activityFeed" aria-live="polite">
+        <div class="skel-row"></div><div class="skel-row"></div><div class="skel-row"></div>
+      </div>
+      <p class="fineprint">Sample activity from the demo workspace. <a href="#/demo">Explore it yourself →</a></p>
+    </section>
+
+    <section class="section cta-band">
+      <h2>Ready to leave a <em>trail?</em></h2>
+      <p>Sign in with your email — no password to remember, no paper to lose.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="#/signin">Sign in</a>
+        <a class="btn btn-ghost btn-lg" href="#/demo">Explore demo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="brand small">PaperTrail</span>
+    <span class="mono fineprint">PAPERLESS WORLD · <span id="year">2026</span></span>
+  </footer>
+</div>
+
+<!-- ============ ZONE B · APP SHELL ============ -->
+<div id="app" hidden>
+  <aside class="dside">
+    <a class="dside-brand" href="/" aria-label="Back to site">
+      <svg class="dmark" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>
+      <span class="dbrand-t"><b>Document control</b><em class="mono" id="wsEyebrow">DEMO WORKSPACE</em></span>
+    </a>
+    <p class="dside-label">Workspace</p>
+    <nav id="dsideNav" aria-label="Workspace"></nav>
+    <div class="dside-foot">
+      <span class="davatar" id="dAvatar">–</span>
+      <span class="duser"><b id="dName">—</b><small id="dRole">—</small></span>
+      <button class="icon-btn inv" id="logoutBtn" aria-label="Sign out" title="Sign out">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+      </button>
+    </div>
+  </aside>
+  <div class="dmain">
+    <header class="dtop">
+      <div class="crumbs"><span>Workspaces</span><span class="sep">/</span><b id="crumbHere">Overview</b></div>
+      <div class="dtop-right">
+        <label class="dsearch">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="topSearch" type="search" placeholder="Search documents" autocomplete="off">
+          <kbd>⌘K</kbd>
+        </label>
+        <button class="icon-btn" id="bellBtn" aria-label="Notifications" title="Notifications">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" id="topUpload" href="#/app/upload">+ Upload</a>
+      </div>
+    </header>
+    <main class="workspace" id="workspace" aria-live="polite"></main>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PaperTrail — Every document leaves a trail</title>
+<meta name="description" content="PaperTrail is a digital document management system for the paperless world: immutable versions, SHA-256 integrity, and an audit trail that never lies.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='5' width='17' height='21' rx='2' fill='%23B0511F' transform='rotate(-7 15 15)'/%3E%3Crect x='9' y='6' width='17' height='21' rx='2' fill='%23F5F0E6' stroke='%231D1712' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": { "three": "./js/vendor/three.module.js" } }
+</script>
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-stamp">PAPERTRAIL</div>
+  <div class="loader-bar"><span></span></div>
+</div>
+
+<!-- Nav -->
+<header id="nav">
+  <a class="brand" href="#top" aria-label="PaperTrail home">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+      <rect x="7" y="5" width="17" height="21" rx="2" fill="#B0511F" transform="rotate(-7 15 15)"/>
+      <rect x="9" y="6" width="17" height="21" rx="2" fill="#F5F0E6" stroke="#1D1712" stroke-width="1.6"/>
+      <line x1="13" y1="12" x2="21" y2="12" stroke="#1D1712" stroke-width="1.4"/>
+      <line x1="13" y1="16" x2="21" y2="16" stroke="#1D1712" stroke-width="1.4" opacity=".55"/>
+      <line x1="13" y1="20" x2="18" y2="20" stroke="#1D1712" stroke-width="1.4" opacity=".3"/>
+    </svg>
+    <span>PaperTrail</span>
+  </a>
+  <nav class="links">
+    <a href="#pipeline">The Trail</a>
+    <a href="#roles">Roles</a>
+    <a href="#security">Security</a>
+  </nav>
+  <a class="btn btn-small" href="/app/#/signin">Start free</a>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section id="hero">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <p class="kicker" data-reveal>Paperless World · Document Management System</p>
+      <h1 data-reveal>Every document<br>leaves a <em>trail.</em></h1>
+      <p class="lede" data-reveal>PaperTrail turns chaotic paper piles into a living digital archive —
+        immutable versions, cryptographic integrity, and an audit trail that never lies.</p>
+      <div class="hero-cta" data-reveal>
+        <a class="btn btn-primary magnetic" href="#pipeline">Explore the trail</a>
+        <a class="btn btn-ghost magnetic" href="#security">See how it works</a>
+      </div>
+      <div class="hero-meta" data-reveal>
+        <span class="mono">IMMUTABLE VERSIONS</span><i>·</i>
+        <span class="mono">SHA-256 SEALED</span><i>·</i>
+        <span class="mono">AUDIT TRAIL</span>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span></span>scroll</div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Zero paper</span><b>✦</b><span>Immutable versions</span><b>✦</b><span>SHA-256 integrity</span><b>✦</b>
+      <span>Append-only audit</span><b>✦</b><span>Role-based access</span><b>✦</b><span>Soft-delete safety</span><b>✦</b>
+      <span>Zero paper</span><b>✦</b><span>Immutable versions</span><b>✦</b><span>SHA-256 integrity</span><b>✦</b>
+      <span>Append-only audit</span><b>✦</b><span>Role-based access</span><b>✦</b><span>Soft-delete safety</span><b>✦</b>
+    </div>
+  </div>
+
+  <!-- MANIFESTO -->
+  <section id="manifesto">
+    <p class="kicker" data-reveal>The problem</p>
+    <h2 data-reveal>Paper gets lost. Drives get messy.<br>
+      <em>PaperTrail remembers everything</em> — who touched what, when, and why.</h2>
+    <p class="lede narrow" data-reveal>A single system of record for your organisation's documents.
+      Create, upload, organise and share — while every action is sealed into history.</p>
+  </section>
+
+  <!-- 3D PIPELINE -->
+  <section id="pipeline">
+    <div class="pipe-wrap">
+      <div class="pipe-pin">
+        <canvas id="pipeCanvas" aria-hidden="true"></canvas>
+        <div class="pipe-head">
+          <p class="kicker light">The trail, up close</p>
+          <h2>Follow a document's <em>journey.</em></h2>
+        </div>
+        <div class="stages">
+          <article class="stage" data-stage="0">
+            <span class="stage-no mono">01</span>
+            <h3>Drop it in.</h3>
+            <p>Files are validated by type and size, then streamed to secure storage. Nothing touches the database until the file itself is safe.</p>
+          </article>
+          <article class="stage" data-stage="1">
+            <span class="stage-no mono">02</span>
+            <h3>Sealed with SHA-256.</h3>
+            <p>Every file gets a cryptographic fingerprint. Upload the same file twice and PaperTrail rejects the duplicate — politely, with a 409.</p>
+          </article>
+          <article class="stage" data-stage="2">
+            <span class="stage-no mono">03</span>
+            <h3>History you can't rewrite.</h3>
+            <p>Each change becomes a new immutable version. v1 is still there, exactly as it was, whenever the auditor asks for it.</p>
+          </article>
+          <article class="stage" data-stage="3">
+            <span class="stage-no mono">04</span>
+            <h3>Witnessed by the log.</h3>
+            <p>Every view, download and edit is written to an append-only trail — who, what, when, from which IP. The log cannot be edited. Ever.</p>
+          </article>
+        </div>
+        <div class="pipe-progress" aria-hidden="true">
+          <span class="dot on" data-dot="0"></span><span class="dot" data-dot="1"></span>
+          <span class="dot" data-dot="2"></span><span class="dot" data-dot="3"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLES -->
+  <section id="roles">
+    <p class="kicker" data-reveal>Three roles, one truth</p>
+    <h2 data-reveal>Built for <em>everyone</em> in the room.</h2>
+  </section>
+
+  <!-- SECURITY -->
+  <section id="security">
+    <div class="sec-grid">
+      <div>
+        <p class="kicker light" data-reveal>Security</p>
+        <h2 data-reveal>Built like <em>evidence.</em></h2>
+        <p class="lede" data-reveal>Not "secure because the button is hidden" — secure because the server says no.</p>
+        <ul class="checklist" data-reveal>
+          <li><b>BCrypt</b> password hashing — plaintext never exists</li>
+          <li><b>Short-lived JWT</b>, deny-by-default filter chain</li>
+          <li><b>RBAC on every endpoint</b> — 13 permissions, 3 roles</li>
+          <li><b>Append-only logs</b> — no edit or delete path exists</li>
+          <li><b>Immutable versions</b> &amp; soft deletes — history survives</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats">
+    <div class="stat" data-reveal><span class="num" data-count="3">0</span><span class="lbl">Team roles</span></div>
+    <div class="stat" data-reveal><span class="num" data-count="1">0</span><span class="lbl">Source of truth</span></div>
+    <div class="stat" data-reveal><span class="num" data-count="100" data-suffix="%">0</span><span class="lbl">Actions audited</span></div>
+    <div class="stat" data-reveal><span class="num" data-count="0">0</span><span class="lbl">Sheets of paper</span></div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="cta-panel" data-reveal>
+      <h2>Ready to leave a <em>trail?</em></h2>
+      <p>Sign in with your email — or explore the demo — and watch the audit log tell the story.</p>
+      <div class="hero-cta">
+        <a class="btn btn-light magnetic" href="/app/#/signin">Open the web app</a>
+        <a class="btn btn-outline-light magnetic" href="/app/#/demo">Explore the demo</a>
+      </div>
+      <div class="hero-cta" style="margin-top:1rem">
+        <a class="btn btn-ghost magnetic" href="#pipeline" style="color:#FFF7EA;border-color:rgba(255,247,234,.4)">Replay the journey</a>
+      </div>
+      <p class="mono cta-note">free to try &nbsp;·&nbsp; no paper was harmed</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <span class="brand small">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect x="7" y="5" width="17" height="21" rx="2" fill="#B0511F" transform="rotate(-7 15 15)"/><rect x="9" y="6" width="17" height="21" rx="2" fill="#F5F0E6" stroke="#1D1712" stroke-width="1.6"/></svg>
+      PaperTrail
+    </span>
+    <span class="mono">PAPERLESS WORLD · <span id="year">2026</span></span>
+  </div>
+</footer>
+
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/main.js"></script>
+<script type="module" src="js/hero3d.js"></script>
+<script type="module" src="js/pipeline3d.js"></script>
+</body>
+</html>
