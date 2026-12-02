@@ -17,3 +17,9 @@ Thumbs.db
 
 # Secrets — never commit real credentials
 .env
+#githubssh
+githubssh
+*.pub
+
+#markdown
+*.md
